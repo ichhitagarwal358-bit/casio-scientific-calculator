@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e5e7eb;
+    font-family: Arial, sans-serif;
+    padding: 25px 10px;
+}
+
+/* Calculator Body */
+
+.calculator {
+    width: 350px;
+    padding: 22px 18px;
+    background: linear-gradient(145deg, #18232f, #07111d);
+    border-radius: 25px;
+    box-shadow:
+        8px 12px 25px rgba(0,0,0,0.35),
+        inset 2px 2px 5px rgba(255,255,255,0.12);
+    border: 2px solid #263342;
+}
+
+/* Header */
+
+.calculator-header {
+    position: relative;
+    height: 85px;
+    color: #dce6ef;
+    padding: 5px 8px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.model {
+    position: absolute;
+    right: 5px;
+    top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.edition {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.edition span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* LCD Display */
+
+.display {
+    height: 82px;
+    background: #b5c9c3;
+    border: 5px solid #101c26;
+    border-radius: 7px;
+    margin: 5px 4px 20px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.35);
+    overflow: hidden;
+}
+
+#expression {
+    font-size: 13px;
+    color: #33433c;
+    text-align: right;
+}
+
+#result {
+    font-size: 27px;
+    color: #172820;
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Top Controls */
+
+.top-controls {
+    display: flex;
+    justify-content: space-around;
+    margin: 12px 0 18px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: #e5eaf0;
+    background: linear-gradient(145deg, #344352, #17232f);
+    box-shadow:
+        2px 3px 4px rgba(0,0,0,0.5),
+        inset 1px 1px 2px rgba(255,255,255,0.12);
+    transition: 0.12s;
+    font-weight: bold;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: inset 2px 3px 5px rgba(0,0,0,0.6);
+}
+
+.round {
+    width: 43px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 9px;
+}
+
+/* Arrow Controls */
+
+.arrow-controls {
+    width: 145px;
+    height: 80px;
+    margin: 0 auto 18px;
+    position: relative;
+}
+
+.arrow-controls button {
+    position: absolute;
+    width: 39px;
+    height: 29px;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.arrow-controls button:nth-child(1) {
+    left: 0;
+    top: 26px;
+}
+
+.arrow-controls button:nth-child(2) {
+    left: 53px;
+    top: 0;
+}
+
+.arrow-controls button:nth-child(3) {
+    left: 53px;
+    bottom: 0;
+}
+
+.arrow-controls button:nth-child(4) {
+    right: 0;
+    top: 26px;
+}
+
+/* Scientific Buttons */
+
+.scientific-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px 8px;
+    margin-bottom: 18px;
+}
+
+.scientific-grid button {
+    height: 43px;
+    border-radius: 5px;
+    font-size: 13px;
+    position: relative;
+}
+
+.scientific-grid button small {
+    position: absolute;
+    top: -12px;
+    left: 3px;
+    font-size: 8px;
+    color: #b4c5d3;
+}
+
+/* Main Number Buttons */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px 7px;
+}
+
+.main-grid button {
+    height: 49px;
+    border-radius: 7px;
+    font-size: 21px;
+    background: linear-gradient(145deg, #273544, #111d29);
+}
+
+.main-grid .delete {
+    color: #e9a0a0;
+    font-size: 13px;
+}
+
+.main-grid .clear {
+    color: #ff9f9f;
+    font-size: 13px;
+}
+
+.main-grid .equal {
+    background: linear-gradient(145deg, #536575, #263746);
+    color: white;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 380px) {
+    .calculator {
+        width: 100%;
+        padding: 18px 12px;
+    }
+
+    .scientific-grid,
+    .main-grid {
+        gap: 8px 5px;
+    }
+}
